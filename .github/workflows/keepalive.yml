@@ -1,0 +1,16 @@
+name: Keep Garage Log database awake
+
+on:
+  schedule:
+    - cron: "0 9 * * 1,4"   # 9am UTC every Monday and Thursday
+  workflow_dispatch:         # lets you also run it manually to test
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -s -o /dev/null -w "%{http_code}" \
+            "https://fyolzpfwjuyaobmueaxq.supabase.co/rest/v1/vehicles?select=id&limit=1" \
+            -H "apikey: sb_publishable_M45FT7FHUhFzsPwSS7Y9pg_I9RY9onU"
